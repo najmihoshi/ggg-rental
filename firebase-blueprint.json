@@ -1,0 +1,44 @@
+{
+  "entities": {
+    "InventoryItem": {
+      "title": "Inventory Item",
+      "description": "An item available for rent.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "category": { "type": "string" },
+        "pricePerDay": { "type": "number" },
+        "stockQuantity": { "type": "number" }
+      },
+      "required": ["id", "name", "category", "pricePerDay", "stockQuantity"]
+    },
+    "RentalBooking": {
+      "title": "Rental Booking",
+      "description": "A rental booking record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "customerInfo": { "type": "object" },
+        "itemId": { "type": "string" },
+        "startDate": { "type": "string" },
+        "endDate": { "type": "string" },
+        "rentalDays": { "type": "number" },
+        "totalPrice": { "type": "number" },
+        "paymentStatus": { "type": "string" },
+        "paymentReceipts": { "type": "array" }
+      },
+      "required": ["id", "customerInfo", "itemId", "startDate", "endDate", "rentalDays", "totalPrice", "paymentStatus"]
+    }
+  },
+  "firestore": {
+    "/inventory/{itemId}": {
+      "schema": "InventoryItem",
+      "description": "Catalog of items."
+    },
+    "/bookings/{bookingId}": {
+      "schema": "RentalBooking",
+      "description": "Rental bookings."
+    }
+  }
+}
